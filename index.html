@@ -49,6 +49,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
 
   .blob{position:absolute; border-radius:50%; filter:blur(60px); opacity:0.55; z-index:0; pointer-events:none; animation: drift 9s ease-in-out infinite;}
+  .sparkle{position:absolute; pointer-events:none; opacity:0; animation: floatUp 5s ease-in infinite;}
+  @keyframes floatUp{
+    0%{ opacity:0; transform: translateY(0) rotate(0deg); }
+    10%{ opacity:1; }
+    90%{ opacity:1; }
+    100%{ opacity:0; transform: translateY(-140px) rotate(40deg); }
+  }
+  .reveal{opacity:0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform: translateY(0);}
   @keyframes drift{
     0%, 100%{ transform: translate(0,0) scale(1); }
     50%{ transform: translate(18px,-22px) scale(1.08); }
@@ -243,6 +252,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   input:focus, select:focus{border-color:var(--pink);}
   input::placeholder{color:#C4A6B4; font-weight:500;}
   form .btn{width:100%; justify-content:center; padding:14px; font-size:15.5px; margin-top:4px;}
+  textarea{resize:vertical; font-family:'Quicksand'; line-height:1.5;}
+  .price-reveal{
+    display:none; align-items:center; justify-content:space-between;
+    background:var(--sun-pale); border:2px solid var(--sun); border-radius:14px;
+    padding:10px 16px; font-weight:700; font-size:14px; color:#7A5C00;
+    animation: popIn .35s ease forwards;
+  }
+  .price-reveal.show{display:flex;}
   .form-note{font-size:12.5px; color:var(--ink-soft); text-align:center;}
 
   footer{border-top:2px solid var(--line); padding:32px 0; color:var(--ink-soft); font-size:13.5px;}
@@ -274,16 +291,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="hero">
     <div class="blob" style="width:340px; height:340px; background:var(--pink); top:-80px; right:-60px;"></div>
     <div class="blob" style="width:260px; height:260px; background:var(--sun); bottom:-40px; left:-40px;"></div>
+    <div class="sparkle" style="left:8%; top:70%; font-size:22px; animation-delay:0s;">✨</div>
+    <div class="sparkle" style="left:22%; top:20%; font-size:16px; animation-delay:1.2s;">💖</div>
+    <div class="sparkle" style="left:48%; top:85%; font-size:18px; animation-delay:2.4s;">✨</div>
+    <div class="sparkle" style="left:70%; top:15%; font-size:20px; animation-delay:0.8s;">💫</div>
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">✨ I set up Google Ads for a living</span>
-        <h1>I'll build your <span class="swirl">Google Ads</span> account so it's actually spending money the right way.</h1>
-        <p class="sub">You get the account, the campaigns, and the tracking that tells you what's working — all built for you, not just handed to you as a login and a "good luck."</p>
+        <span class="eyebrow">🚨 Every day live = money left on the table</span>
+        <h1>Stop losing customers to whoever set <span class="swirl">their</span> Google Ads up right.</h1>
+        <p class="sub">You need this running now, not "eventually." I'll build your account, campaigns, and tracking — fast, done for you, and actually working when it goes live.</p>
         <div class="hero-ctas">
           <a href="#book" class="btn pulse">Get my quote 💌</a>
           <a href="#services" class="btn btn-ghost">See pricing</a>
         </div>
-        <div class="hero-note"><span class="heart">♡</span> 2–5 days · one flat price, no surprise invoice</div>
+        <div class="hero-note"><span class="heart">♡</span> Live in 2–5 days · one flat price, no surprise invoice</div>
       </div>
 
       <div class="hero-card">
@@ -304,23 +325,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- WHY -->
   <section style="background:linear-gradient(180deg, rgba(155,114,242,0.14), rgba(255,95,162,0.08)); border-top:2px solid var(--line); border-bottom:2px solid var(--line);">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Why bother?</span>
         <h2>A messy Google Ads account is just an expensive way to find that out later.</h2>
         <p>You don't need to become an ads person. You need someone who already is, to build it once and hand you something that actually works.</p>
       </div>
       <div class="why-grid">
-        <div class="why-card">
+        <div class="why-card reveal">
           <div class="why-emoji">💸</div>
           <h3>You stop paying to learn</h3>
           <p>Google will happily burn your budget while you figure it out. A proper build skips that part entirely.</p>
         </div>
-        <div class="why-card">
+        <div class="why-card reveal">
           <div class="why-emoji">⏱️</div>
           <h3>Live in days, not "eventually"</h3>
           <p>No weeks-long onboarding calls. You get a price, a start date, and a done account.</p>
         </div>
-        <div class="why-card">
+        <div class="why-card reveal">
           <div class="why-emoji">🎯</div>
           <h3>Built around your actual goal</h3>
           <p>Calls, form fills, sales — whatever counts as a win for you is what the setup is built to chase.</p>
@@ -332,14 +353,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- SERVICES -->
   <section id="services">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Pricing</span>
         <h2>Pricing, no games</h2>
         <p>Pick what fits. Tracking's baked into every ads setup — it's not something I bolt on after to charge you twice.</p>
       </div>
 
       <div class="services-grid">
-        <div class="svc-card featured">
+        <div class="svc-card featured reveal">
           <span class="sale-badge">most popular</span>
           <span class="svc-tag">Starter</span>
           <h3>Google Ads Setup</h3>
@@ -354,7 +375,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="#book" class="btn">Choose this</a>
         </div>
 
-        <div class="svc-card">
+        <div class="svc-card reveal">
           <span class="sale-badge">save $53</span>
           <span class="svc-tag">Check-up</span>
           <h3>Ads Account Health Check</h3>
@@ -369,7 +390,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="#book" class="btn-ghost btn">Choose this</a>
         </div>
 
-        <div class="svc-card">
+        <div class="svc-card reveal">
           <span class="sale-badge">save $53</span>
           <span class="svc-tag">Add-on</span>
           <h3>Just Need Tracking</h3>
@@ -384,7 +405,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="#book" class="btn-ghost btn">Choose this</a>
         </div>
 
-        <div class="svc-card">
+        <div class="svc-card reveal">
           <span class="sale-badge">save $253</span>
           <span class="svc-tag">Everything</span>
           <h3>The Whole Package</h3>
@@ -405,7 +426,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- PROCESS -->
   <section id="process" style="background:linear-gradient(180deg, rgba(255,95,162,0.1), rgba(155,114,242,0.12)); border-top:2px solid var(--line); border-bottom:2px solid var(--line);">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">How it works</span>
         <h2>Four easy steps 🌸</h2>
       </div>
@@ -437,7 +458,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap" style="max-width:760px;">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Questions?</span>
         <h2>Good to know</h2>
       </div>
@@ -466,22 +487,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="cta-section">
         <div>
-          <span class="eyebrow">Let's do this 🎀</span>
-          <h2>Get a quote</h2>
-          <p>Fill it out and you'll hear back with a real price and a real start date — no sales call, no pressure.</p>
+          <span class="eyebrow">Let's fix this today 🎀</span>
+          <h2>Get a quote — before another lead slips through</h2>
+          <p>Fill it out and you'll hear back with a real price and a real start date — no sales call, no pressure, just help.</p>
         </div>
         <form id="leadForm" action="https://formspree.io/f/mrpzzwbq" method="POST">
           <input type="text" name="name" placeholder="Your name" required>
           <input type="email" name="email" placeholder="Your email" required>
           <input type="text" name="website" placeholder="Website URL" required>
-          <select name="need" required>
+          <select name="need" id="needSelect" required>
             <option value="" disabled selected>What do you need?</option>
-            <option>Google Ads Setup</option>
-            <option>Ads Account Health Check</option>
-            <option>Just Need Tracking</option>
-            <option>The Whole Package</option>
-            <option>Not sure yet</option>
+            <option data-price="$327">Google Ads Setup — $327</option>
+            <option data-price="$147">Ads Account Health Check — $147</option>
+            <option data-price="$197">Just Need Tracking — $197</option>
+            <option data-price="$597">The Whole Package — $597</option>
+            <option data-price="">Not sure yet — help me pick</option>
           </select>
+          <div id="priceReveal" class="price-reveal"></div>
+          <textarea name="comments" placeholder="Anything I should know? (current spend, urgency, what's not working...)" rows="3"></textarea>
           <button type="submit" class="btn pulse">Get my quote 💌</button>
           <div class="form-note" id="formNote">No spam, ever. Just a real reply from a real person.</div>
         </form>
@@ -498,6 +521,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  const needSelect = document.getElementById('needSelect');
+  const priceReveal = document.getElementById('priceReveal');
+  needSelect.addEventListener('change', function(){
+    const selected = this.options[this.selectedIndex];
+    const price = selected.getAttribute('data-price');
+    if (price) {
+      priceReveal.textContent = "That one's " + price + " flat — locked in once you submit 🎀";
+      priceReveal.classList.add('show');
+    } else {
+      priceReveal.textContent = "No worries — I'll help you figure out what fits.";
+      priceReveal.classList.add('show');
+    }
+  });
+
   document.getElementById('leadForm').addEventListener('submit', function(e){
     e.preventDefault();
     const form = e.target;
