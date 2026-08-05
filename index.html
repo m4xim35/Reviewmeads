@@ -176,7 +176,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .why-card p{color:var(--ink-soft); font-size:14.5px;}
 
   /* SERVICES */
-  .services-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .services-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+  @media (max-width:1200px){ .services-grid{grid-template-columns:repeat(3,1fr);} }
   @media (max-width:980px){ .services-grid{grid-template-columns:1fr 1fr;} }
   @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
   .svc-card{
@@ -302,7 +303,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="sub">You need this running now, not "eventually." I'll build your account, campaigns, and tracking — fast, done for you, and actually working when it goes live.</p>
         <div class="hero-ctas">
           <a href="#book" class="btn pulse">Get my quote 💌</a>
-          <a href="#services" class="btn btn-ghost">See pricing</a>
+          <a href="#services" class="btn btn-ghost">See free audit + pricing</a>
         </div>
         <div class="hero-note"><span class="heart">♡</span> Live in 2–5 days · one flat price, no surprise invoice</div>
       </div>
@@ -356,10 +357,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="section-head reveal">
         <span class="eyebrow">Pricing</span>
         <h2>Pricing, no games</h2>
-        <p>Pick what fits. Tracking's baked into every ads setup — it's not something I bolt on after to charge you twice.</p>
+        <p>Not sure yet? Start with the free audit. Ready to go? Pick a package below — tracking's baked into every setup, not bolted on after to charge you twice.</p>
       </div>
 
       <div class="services-grid">
+        <div class="svc-card reveal" style="border-color:var(--mint); background:linear-gradient(165deg, #F0FFF9, var(--mint) 220%);">
+          <span class="sale-badge" style="background:var(--mint); color:#0A4A38;">start here, free</span>
+          <span class="svc-tag" style="color:#1E9E7A;">Zero risk</span>
+          <h3>Free Mini Audit</h3>
+          <div class="svc-price-row"><span class="price-now">FREE</span></div>
+          <div class="svc-price-note">no card, no catch · ~48hr turnaround</div>
+          <ul class="svc-list">
+            <li>Quick look at your account (or lack of one)</li>
+            <li>3 things costing you money right now</li>
+            <li>Straight answer on what you actually need</li>
+            <li>Zero obligation to book anything after</li>
+          </ul>
+          <a href="#book" class="btn-ghost btn" style="border-color:var(--mint); color:#1E9E7A;">Get my free audit</a>
+        </div>
+
         <div class="svc-card featured reveal">
           <span class="sale-badge">most popular</span>
           <span class="svc-tag">Starter</span>
@@ -497,6 +513,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <input type="text" name="website" placeholder="Website URL" required>
           <select name="need" id="needSelect" required>
             <option value="" disabled selected>What do you need?</option>
+            <option data-price="FREE">Free Mini Audit — FREE</option>
             <option data-price="$327">Google Ads Setup — $327</option>
             <option data-price="$147">Ads Account Health Check — $147</option>
             <option data-price="$197">Just Need Tracking — $197</option>
@@ -537,7 +554,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   needSelect.addEventListener('change', function(){
     const selected = this.options[this.selectedIndex];
     const price = selected.getAttribute('data-price');
-    if (price) {
+    if (price === 'FREE') {
+      priceReveal.textContent = "That one's free — no card, no catch 🎀";
+      priceReveal.classList.add('show');
+    } else if (price) {
       priceReveal.textContent = "That one's " + price + " flat — locked in once you submit 🎀";
       priceReveal.classList.add('show');
     } else {
@@ -589,5 +609,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 </script>
 
+</body>
+</html>
 </body>
 </html>
