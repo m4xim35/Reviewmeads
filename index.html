@@ -1,615 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MKCSCRWC');</script>
-<!-- End Google Tag Manager -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ready, Set, Ads! — Google Ads Setup That Actually Works</title>
-<meta name="description" content="Google Ads setup done for you — flat fee, done in days. Tracking add-ons available too.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com; connect-src 'self' https://formspree.io https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com; frame-src https://www.googletagmanager.com https://td.doubleclick.net; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="assets/gtm.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maxime builds websites</title>
+<link rel="canonical" href="https://revi3wme.com/">
+<meta property="og:title" content="Your business is better than its website">
+<meta property="og:description" content="New websites for small businesses. See the design before you pay anything.">
+<meta property="og:url" content="https://revi3wme.com/">
+<meta property="og:image" content="https://revi3wme.com/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<meta name="description" content="Websites for small businesses, designed and built by Maxime. See a free design of your new homepage before you decide.">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
-  :root{
-    --bg:#F7E0F2;
-    --bg-panel:#FFFCFE;
-    --pink:#FF5FA2;
-    --pink-deep:#D63B78;
-    --pink-pale:#FFD3E8;
-    --lilac:#9B72F2;
-    --lilac-deep:#7B4FDB;
-    --lilac-pale:#E4D6FC;
-    --sun:#FFC94A;
-    --sun-pale:#FFF0C2;
-    --mint:#5FCBA8;
-    --ink:#331937;
-    --ink-soft:#6B4670;
-    --line: #F0B8DE;
-    --radius: 20px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background: linear-gradient(180deg, #FDE6F5 0%, #F3DEFB 45%, #EAD8FC 100%);
-    color:var(--ink);
-    font-family:'Quicksand', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3{font-family:'Fredoka', sans-serif; font-weight:600; letter-spacing:-0.01em;}
-  a{color:inherit;}
-  img,svg{display:block; max-width:100%;}
-  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
-
-  .blob{position:absolute; border-radius:50%; filter:blur(60px); opacity:0.55; z-index:0; pointer-events:none; animation: drift 9s ease-in-out infinite;}
-  .sparkle{position:absolute; pointer-events:none; opacity:0; animation: floatUp 5s ease-in infinite;}
-  @keyframes floatUp{
-    0%{ opacity:0; transform: translateY(0) rotate(0deg); }
-    10%{ opacity:1; }
-    90%{ opacity:1; }
-    100%{ opacity:0; transform: translateY(-140px) rotate(40deg); }
-  }
-  .reveal{opacity:0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease;}
-  .reveal.in{opacity:1; transform: translateY(0);}
-  @keyframes drift{
-    0%, 100%{ transform: translate(0,0) scale(1); }
-    50%{ transform: translate(18px,-22px) scale(1.08); }
-  }
-  @keyframes wiggle{
-    0%, 100%{ transform: rotate(6deg); }
-    50%{ transform: rotate(-4deg); }
-  }
-  @keyframes pulseglow{
-    0%, 100%{ box-shadow: 0 4px 0 var(--pink-deep), 0 0 0 0 rgba(255,95,162,0.45); }
-    50%{ box-shadow: 0 4px 0 var(--pink-deep), 0 0 0 10px rgba(255,95,162,0); }
-  }
-  @keyframes popIn{
-    from{ opacity:0; transform: translateX(-8px); }
-    to{ opacity:1; transform: translateX(0); }
-  }
-
-  .eyebrow{
-    font-weight:700; font-size:13px; letter-spacing:0.04em; text-transform:uppercase;
-    color:var(--pink-deep);
-    display:inline-flex; align-items:center; gap:6px;
-    background:var(--pink-pale);
-    padding:6px 14px; border-radius:100px;
-  }
-
-  /* NAV */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(247,224,242,0.9);
-    backdrop-filter: blur(10px);
-    border-bottom:2px solid var(--line);
-  }
-  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1120px; margin:0 auto;}
-  .logo{display:flex; align-items:center; gap:8px; font-family:'Fredoka'; font-weight:700; font-size:19px; color:var(--pink-deep);}
-  nav .navlinks{display:flex; gap:26px; font-size:14.5px; font-weight:600; color:var(--ink-soft);}
-  nav .navlinks a:hover{color:var(--pink-deep);}
-  .btn{
-    display:inline-flex; align-items:center; gap:6px;
-    background:var(--pink); color:#fff;
-    font-weight:700; font-size:14.5px;
-    padding:12px 22px; border-radius:100px;
-    border:none; cursor:pointer;
-    text-decoration:none;
-    box-shadow: 0 4px 0 var(--pink-deep);
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .btn:hover{transform:translateY(2px); box-shadow:0 2px 0 var(--pink-deep); animation:none;}
-  .btn.pulse{animation: pulseglow 2.6s ease-in-out infinite;}
-  .btn-ghost{
-    background:#FFF3FA; border:2px solid var(--pink); color:var(--pink-deep);
-    box-shadow:none;
-  }
-  .btn-ghost:hover{background:var(--pink-pale); transform:none; box-shadow:none;}
-  @media (max-width:760px){ nav .navlinks{display:none;} }
-
-  /* HERO */
-  .hero{padding:70px 0 30px; position:relative;}
-  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center; position:relative; z-index:1;}
-  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
-  .hero h1{font-size:clamp(32px,4.4vw,54px); line-height:1.08; margin:18px 0 20px;}
-  .hero h1 .swirl{color:var(--pink-deep); position:relative; white-space:nowrap;}
-  .hero p.sub{font-size:17.5px; color:var(--ink-soft); max-width:44ch; margin-bottom:30px;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px;}
-  .hero-note{font-size:13.5px; color:var(--ink-soft); font-weight:600;}
-  .hero-note .heart{color:var(--pink);}
-
-  .hero-card{
-    background:var(--bg-panel);
-    border:2px solid var(--line);
-    border-radius:28px;
-    padding:8px;
-    box-shadow: 0 18px 0 -8px var(--pink-pale), 0 20px 40px rgba(225,79,130,0.12);
-    position:relative;
-  }
-  .hero-card-inner{
-    background: linear-gradient(160deg, var(--lilac-pale), var(--pink-pale) 100%);
-    border-radius:22px;
-    padding:26px;
-  }
-  .sticker{
-    position:absolute; top:-16px; right:14px;
-    background:var(--sun); color:#5C4300;
-    font-family:'Fredoka'; font-weight:700; font-size:13px;
-    padding:9px 16px; border-radius:100px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    animation: wiggle 3.4s ease-in-out infinite;
-  }
-  .checklist{list-style:none; display:flex; flex-direction:column; gap:14px; margin-top:6px;}
-  .checklist li{display:flex; align-items:center; gap:12px; font-weight:600; font-size:15px; opacity:0; animation: popIn .5s ease forwards;}
-  .checklist li:nth-child(1){animation-delay:.15s;}
-  .checklist li:nth-child(2){animation-delay:.4s;}
-  .checklist li:nth-child(3){animation-delay:.65s;}
-  .checklist li:nth-child(4){animation-delay:.9s;}
-  .check{
-    width:26px; height:26px; border-radius:50%; background:var(--mint);
-    display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    color:#fff; font-size:14px;
-  }
-  .checklist .status{margin-left:auto; font-size:12px; font-weight:700; color:var(--pink-deep); background:var(--pink-pale); padding:4px 10px; border-radius:100px;}
-
-  section{padding:74px 0; position:relative;}
-  .section-head{max-width:600px; margin:0 auto 44px; text-align:center;}
-  .section-head h2{font-size:clamp(26px,3.2vw,36px); margin:14px 0 12px;}
-  .section-head p{color:var(--ink-soft); font-size:16px;}
-
-  /* WHY */
-  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
-  @media (max-width:760px){ .why-grid{grid-template-columns:1fr;} }
-  .why-card{
-    background: linear-gradient(160deg, #FFF0FA, var(--lilac-pale));
-    border:2px solid var(--line); border-radius:var(--radius);
-    padding:28px 24px; text-align:center;
-  }
-  .why-emoji{font-size:34px; margin-bottom:14px;}
-  .why-card h3{font-size:18px; margin-bottom:8px;}
-  .why-card p{color:var(--ink-soft); font-size:14.5px;}
-
-  /* SERVICES */
-  .services-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
-  @media (max-width:1200px){ .services-grid{grid-template-columns:repeat(3,1fr);} }
-  @media (max-width:980px){ .services-grid{grid-template-columns:1fr 1fr;} }
-  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
-  .svc-card{
-    background: linear-gradient(165deg, #FFFAFD, var(--lilac-pale) 160%);
-    border:2px solid var(--line); border-radius:var(--radius);
-    padding:26px 22px; display:flex; flex-direction:column; position:relative;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .svc-card:hover{transform:translateY(-4px); box-shadow:0 14px 28px rgba(225,79,130,0.12);}
-  .svc-card.featured{border-color:var(--pink); background:linear-gradient(180deg,#FFF3FA, var(--pink-pale) 140%);}
-  .sale-badge{
-    position:absolute; top:-12px; left:20px;
-    background:var(--pink-deep); color:#fff; font-weight:700; font-size:11.5px;
-    padding:5px 12px; border-radius:100px; letter-spacing:0.02em;
-  }
-  .svc-tag{font-weight:700; font-size:12px; letter-spacing:0.04em; color:var(--lilac); text-transform:uppercase;}
-  .svc-card h3{font-size:18.5px; margin:12px 0 10px;}
-  .svc-price-row{display:flex; align-items:baseline; gap:8px; margin-bottom:4px;}
-  .price-was{font-size:15px; color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--pink-deep); font-weight:600;}
-  .price-now{font-family:'Fredoka'; font-size:26px; font-weight:700; color:var(--pink-deep);}
-  .svc-price-note{font-size:12px; color:var(--ink-soft); margin-bottom:14px;}
-  .svc-list{list-style:none; font-size:13.5px; color:var(--ink-soft); flex:1;}
-  .svc-list li{padding:5px 0 5px 20px; position:relative;}
-  .svc-list li::before{content:'✓'; position:absolute; left:0; color:var(--mint); font-weight:700;}
-  .svc-card .btn, .svc-card .btn-ghost{margin-top:18px; justify-content:center; width:100%;}
-  .addon-note{
-    text-align:center; margin-top:26px; font-size:14.5px; color:var(--ink-soft);
-    background:var(--lilac-pale); display:inline-block; padding:12px 22px; border-radius:100px;
-  }
-  .addon-note strong{color:var(--pink-deep);}
-  .addon-wrap{text-align:center;}
-
-  /* PROCESS */
-  .process{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
-  @media (max-width:900px){ .process{grid-template-columns:1fr 1fr;} }
-  @media (max-width:560px){ .process{grid-template-columns:1fr;} }
-  .step{
-    background: linear-gradient(160deg, #FFF3FA, var(--lilac-pale));
-    border:2px dashed var(--line); border-radius:var(--radius);
-    padding:22px 20px; text-align:center;
-  }
-  .step-num{
-    width:36px; height:36px; border-radius:50%; background:var(--pink);
-    color:#fff; font-family:'Fredoka'; font-weight:700; font-size:15px;
-    display:flex; align-items:center; justify-content:center; margin:0 auto 12px;
-  }
-  .step h3{font-size:16px; margin-bottom:8px;}
-  .step p{font-size:13.5px; color:var(--ink-soft);}
-
-  /* FAQ */
-  .faq-item{border-bottom:2px solid var(--line); padding:20px 4px;}
-  .faq-item summary{cursor:pointer; font-weight:700; font-size:16px; display:flex; justify-content:space-between; align-items:center; list-style:none; font-family:'Fredoka';}
-  .faq-item summary::-webkit-details-marker{display:none;}
-  .faq-item summary::after{content:'+'; color:var(--pink); font-size:22px; font-weight:400;}
-  .faq-item[open] summary::after{content:'–';}
-  .faq-item p{color:var(--ink-soft); font-size:14.5px; margin-top:12px; max-width:65ch;}
-
-  /* CTA */
-  .cta-section{
-    background: linear-gradient(160deg, var(--pink-pale), var(--lilac-pale));
-    border:2px solid var(--line); border-radius:32px;
-    padding:52px; display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;
-  }
-  @media (max-width:820px){ .cta-section{grid-template-columns:1fr; padding:32px 22px;} }
-  .cta-section h2{font-size:clamp(24px,3vw,32px); margin-bottom:14px;}
-  .cta-section p{color:var(--ink-soft); font-size:15px;}
-  form{display:flex; flex-direction:column; gap:12px;}
-  input, select{
-    background:#FFF8FD; border:2px solid var(--line); color:var(--ink);
-    padding:13px 16px; border-radius:14px; font-size:14.5px; font-family:'Quicksand'; font-weight:600;
-    outline:none; transition:border-color .15s ease;
-  }
-  input:focus, select:focus{border-color:var(--pink);}
-  input::placeholder{color:#C4A6B4; font-weight:500;}
-  form .btn{width:100%; justify-content:center; padding:14px; font-size:15.5px; margin-top:4px;}
-  textarea{resize:vertical; font-family:'Quicksand'; line-height:1.5;}
-  .price-reveal{
-    display:none; align-items:center; justify-content:space-between;
-    background:var(--sun-pale); border:2px solid var(--sun); border-radius:14px;
-    padding:10px 16px; font-weight:700; font-size:14px; color:#7A5C00;
-    animation: popIn .35s ease forwards;
-  }
-  .price-reveal.show{display:flex;}
-  .form-note{font-size:12.5px; color:var(--ink-soft); text-align:center;}
-
-  footer{border-top:2px solid var(--line); padding:32px 0; color:var(--ink-soft); font-size:13.5px;}
-  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
-
-  ::selection{background:var(--pink); color:#fff;}
+/* Wine room, glossy pink objects, tangerine as the one hot accent */
+:root{--wine:#43091f;--deep:#2c0514;--blush:#ffdfe8;--rose:#ff86ad;--hot:#ff6a3d;--snow:#fff7f9}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;background:var(--wine)}
+body{background:var(--wine);color:var(--blush);font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;color:var(--snow)}
+a{color:inherit}canvas{display:block}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:6px}
+.go{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;border-radius:99px;background:var(--hot);color:#2c0514;font:700 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.go:hover{background:#ff835c}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MKCSCRWC"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
-<header>
-  <nav>
-    <div class="logo">🎀 Ready, Set, Ads!</div>
-    <div class="navlinks">
-      <a href="#services">Pricing</a>
-      <a href="#process">How it works</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a href="#book" class="btn">Get my quote</a>
-  </nav>
+<style>
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(90% 80% at 72% 42%,#8d1743 0,#5d0f2e 45%,var(--wine) 78%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px)}
+.top b{font:600 18px Unbounded,system-ui,sans-serif;color:var(--snow)}
+.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px}
+.say{position:absolute;z-index:2;left:clamp(20px,4vw,56px);bottom:clamp(36px,9vh,96px);width:min(47vw,680px);pointer-events:none}
+.say>*{pointer-events:auto}
+.say h1{font-size:clamp(34px,4.5vw,68px)}
+.say p{margin:22px 0 28px;font-size:19px;max-width:34ch}
+@media(max-width:820px){.say{width:auto;right:20px;bottom:30px}.say h1{font-size:clamp(31px,8.6vw,46px)}.say p{margin:14px 0 20px;font-size:17px}}
+</style>
+<header class="hero" id="top">
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <nav class="top"><b>Maxime</b><a href="#start">Get a free design</a></nav>
+  <div class="say">
+    <h1>Your business is better than its website.</h1>
+    <p>I design and build new ones for small businesses. You see the design before you pay anything.</p>
+    <a class="go" href="#work">Look at some websites</a>
+  </div>
 </header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="blob" style="width:340px; height:340px; background:var(--pink); top:-80px; right:-60px;"></div>
-    <div class="blob" style="width:260px; height:260px; background:var(--sun); bottom:-40px; left:-40px;"></div>
-    <div class="sparkle" style="left:8%; top:70%; font-size:22px; animation-delay:0s;">✨</div>
-    <div class="sparkle" style="left:22%; top:20%; font-size:16px; animation-delay:1.2s;">💖</div>
-    <div class="sparkle" style="left:48%; top:85%; font-size:18px; animation-delay:2.4s;">✨</div>
-    <div class="sparkle" style="left:70%; top:15%; font-size:20px; animation-delay:0.8s;">💫</div>
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">🚨 Every day live = money left on the table</span>
-        <h1>Stop losing customers to whoever set <span class="swirl">their</span> Google Ads up right.</h1>
-        <p class="sub">You need this running now, not "eventually." I'll build your account, campaigns, and tracking — fast, done for you, and actually working when it goes live.</p>
-        <div class="hero-ctas">
-          <a href="#book" class="btn pulse">Get my quote 💌</a>
-          <a href="#services" class="btn btn-ghost">See free audit + pricing</a>
-        </div>
-        <div class="hero-note"><span class="heart">♡</span> Live in 2–5 days · one flat price, no surprise invoice</div>
-      </div>
+<style>
+.intro{padding:clamp(80px,13vh,150px) clamp(20px,4vw,56px) clamp(60px,9vh,100px);display:grid;grid-template-columns:1.5fr 1fr;gap:32px 64px;align-items:end;max-width:1360px;margin:auto}
+.intro h2{font-size:clamp(28px,4vw,54px)}
+.intro p{font-size:19px;max-width:42ch}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
 
-      <div class="hero-card">
-        <div class="sticker">on sale rn ✨</div>
-        <div class="hero-card-inner">
-          <div class="eyebrow" style="background:#FFF3FA;">what's in every setup</div>
-          <ul class="checklist">
-            <li><span class="check">✓</span> Account built &amp; ready to spend <span class="status">included</span></li>
-            <li><span class="check">✓</span> Campaigns built around your goal <span class="status">included</span></li>
-            <li><span class="check">✓</span> Keywords &amp; targeting dialed in <span class="status">included</span></li>
-            <li><span class="check">✓</span> Tracking hooked up so you know what's working <span class="status">included</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+/* Each concept is a full screen that slides over the one before it */
+.con{--w:min(92vw,1240px,calc((100svh - 150px)*1.62));position:sticky;top:0;height:100svh;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;perspective:1500px;overflow:hidden;background:var(--g);color:var(--t)}
+.mock{width:var(--w);aspect-ratio:1.62;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1))}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.old .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 50px 90px -30px #0009}
+.back{transform:rotateY(180deg)}
+.bar{flex:none;height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#fff;color:#555;font:500 13px Figtree,system-ui,sans-serif}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d9d3d6}
+.bar span{margin:auto;padding-right:54px}
+.page{position:relative;flex:1;overflow:hidden;container-type:size;background:var(--p);color:var(--i)}
+.page canvas{position:absolute;inset:0;width:100%;height:100%}
+.page>div{position:absolute;z-index:1}
+.nv{inset:0 0 auto;display:flex;gap:3cqw;align-items:center;padding:2.6cqw 4cqw;font:700 max(12px,1.35cqw) Figtree,system-ui,sans-serif}
+.nv b{margin-right:auto;font:400 max(17px,2.1cqw) var(--f)}
+.page h3{font:400 7cqw/1 var(--f);text-wrap:balance}
+.page p{font-size:max(13px,1.6cqw);line-height:1.45;margin:1.8cqw 0 2.2cqw;max-width:34ch}
+.cta{display:inline-block;padding:.85em 1.5em;border-radius:var(--r,99px);background:var(--b);color:var(--bi);font:700 max(13px,1.45cqw) Figtree,system-ui,sans-serif}
+.cap{width:var(--w);display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;font-size:16px;min-height:44px}
+.cap b{font:600 17px Unbounded,system-ui,sans-serif}
+.cap em{font-style:normal;font-size:11px;margin-left:auto}
+.cap button{min-height:44px;padding:0 20px;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
+@media(max-width:700px){
+  .con{--w:min(92vw,calc((100svh - 190px)*.72));gap:14px}.mock{aspect-ratio:.72}
+  .nv span{display:none}.nv{padding:18px 20px}.nv b{font-size:20px}
+  .page h3{font-size:12.4cqw}.page p{margin:10px 0 14px;font-size:15px}
+  .cap{font-size:14px}.cap b{font-size:15px;width:100%}.cap em{margin:0}
+}
+</style>
+<section class="intro" id="work">
+  <h2>Five ideas for five kinds of business</h2>
+  <p>I made these companies up to show what a small business site can feel like. Everything in them is live, so go ahead and play.</p>
+</section>
 
-  <!-- WHY -->
-  <section style="background:linear-gradient(180deg, rgba(155,114,242,0.14), rgba(255,95,162,0.08)); border-top:2px solid var(--line); border-bottom:2px solid var(--line);">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Why bother?</span>
-        <h2>A messy Google Ads account is just an expensive way to find that out later.</h2>
-        <p>You don't need to become an ads person. You need someone who already is, to build it once and hand you something that actually works.</p>
-      </div>
-      <div class="why-grid">
-        <div class="why-card reveal">
-          <div class="why-emoji">💸</div>
-          <h3>You stop paying to learn</h3>
-          <p>Google will happily burn your budget while you figure it out. A proper build skips that part entirely.</p>
-        </div>
-        <div class="why-card reveal">
-          <div class="why-emoji">⏱️</div>
-          <h3>Live in days, not "eventually"</h3>
-          <p>No weeks-long onboarding calls. You get a price, a start date, and a done account.</p>
-        </div>
-        <div class="why-card reveal">
-          <div class="why-emoji">🎯</div>
-          <h3>Built around your actual goal</h3>
-          <p>Calls, form fills, sales — whatever counts as a win for you is what the setup is built to chase.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<main id="cons">
+<style>
+#dog{--g:#f6b73c;--t:#2b1a05;--p:#2f6b3a;--i:#fff8e6;--f:Sniglet,system-ui,sans-serif;--b:#ffd35c;--bi:#2b1a05}
+#dog .tx{left:4cqw;top:10cqw;width:46cqw}#dog h3{font-size:6.1cqw}
+.y2k{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23cfe3ff'%3E%3Ccircle cx='30' cy='36' r='9'/%3E%3Ccircle cx='17' cy='25' r='4'/%3E%3Ccircle cx='26' cy='18' r='4'/%3E%3Ccircle cx='36' cy='18' r='4'/%3E%3Ccircle cx='44' cy='25' r='4'/%3E%3C/g%3E%3C/svg%3E");color:#000;font-family:"Times New Roman",serif;text-align:center;overflow:hidden}
+.page.y2k>div{position:static;width:min(640px,88%);margin:0 auto;background:#fff;height:100%;padding:18px;border-inline:3px ridge #88a}
+.page.y2k h3{font:italic 700 clamp(20px,4.6cqw,40px)/1.1 "Comic Sans MS","Comic Neue",cursive;color:#d00000}
+.page.y2k p{margin:12px auto;font-size:15px;max-width:none}
+.y2k u{color:#00f;margin:0 5px}.y2k .fl{background:#ddd;border:2px inset #fff;padding:26px 8px;color:#555;font:14px Arial,sans-serif}
+.y2k .ct{display:inline-block;background:#000;color:#3f3;font:700 18px "Courier New",monospace;padding:3px 8px;letter-spacing:3px}
+</style>
+<section class="con" id="dog">
+  <div class="mock"><div class="flip">
+    <div class="face"><div class="bar"><i></i><i></i><i></i><span>woofhollow lodge</span></div>
+      <div class="page"><canvas aria-hidden="true"></canvas>
+        <div class="nv"><b>Woofhollow</b><span>Overnights</span><span>Day play</span><span>Visit us</span></div>
+        <div class="tx"><h3>You go away. They go to camp.</h3><p>Overnight stays, big fields and a very good bedtime routine.</p><span class="cta">Check dates</span></div>
+      </div></div>
+    <div class="face back"><div class="bar"><i></i><i></i><i></i><span>woofhollow lodge, 2009</span></div>
+      <div class="page y2k"><div><h3>~*~ Welcome To Our Web Site!! ~*~</h3><p class="fl">This content requires Flash Player</p><p>WOOFHOLLOW is in the business of boarding because we LOVE animals. Please call for prices. Best viewed on a desktop computer.</p><p><u>Home</u>|<u>Boarding</u>|<u>Links</u>|<u>Guestbook</u>|<u>Contact</u></p><p>You are visitor number</p><span class="ct">0004172</span></div></div></div>
+  </div></div>
+  <div class="cap"><b>Woofhollow Lodge</b><button type="button" id="flip" aria-pressed="false">Show the 2009 version</button><em>Concept, not a real company</em></div>
+</section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Pricing</span>
-        <h2>Pricing, no games</h2>
-        <p>Not sure yet? Start with the free audit. Ready to go? Pick a package below — tracking's baked into every setup, not bolted on after to charge you twice.</p>
-      </div>
+<style>
+#ring{--g:#ff4f9a;--t:#2a0236;--p:#1a0633;--i:#ffeaff;--f:Righteous,system-ui,sans-serif;--b:#35f0e0;--bi:#1a0633;--r:6px}
+#ring .tx{left:0;right:0;bottom:4cqw;text-align:center}
+#ring .tx p{margin-inline:auto}
+#ring h3{font-size:6.1cqw}
+</style>
+<section class="con" id="ring">
+  <div class="mock"><div class="flip"><div class="face"><div class="bar"><i></i><i></i><i></i><span>moonwheel roller rink</span></div>
+    <div class="page"><canvas aria-hidden="true"></canvas>
+      <div class="nv"><b>Moonwheel</b><span>Tonight</span><span>Parties</span><span>Learn to skate</span></div>
+      <div class="tx"><h3>Skate till the lights come up</h3><p>Open skate, birthday parties and a DJ who takes requests.</p><span class="cta">See tonight's session</span></div>
+    </div></div></div></div>
+  <div class="cap"><b>Moonwheel Roller Rink</b><em>Concept, not a real company</em></div>
+</section>
 
-      <div class="services-grid">
-        <div class="svc-card reveal" style="border-color:var(--mint); background:linear-gradient(165deg, #F0FFF9, var(--mint) 220%);">
-          <span class="sale-badge" style="background:var(--mint); color:#0A4A38;">start here, free</span>
-          <span class="svc-tag" style="color:#1E9E7A;">Zero risk</span>
-          <h3>Free Mini Audit</h3>
-          <div class="svc-price-row"><span class="price-now">FREE</span></div>
-          <div class="svc-price-note">no card, no catch · ~48hr turnaround</div>
-          <ul class="svc-list">
-            <li>Quick look at your account (or lack of one)</li>
-            <li>3 things costing you money right now</li>
-            <li>Straight answer on what you actually need</li>
-            <li>Zero obligation to book anything after</li>
-          </ul>
-          <a href="#book" class="btn-ghost btn" style="border-color:var(--mint); color:#1E9E7A;">Get my free audit</a>
-        </div>
+<style>
+#hall{--g:#efc9b0;--t:#2b1710;--p:radial-gradient(70% 80% at 28% 42%,#2f6a55,#123a2f 60%,#0a261f);--i:#fbeedd;--f:Italiana,Georgia,serif;--b:#f3c98b;--bi:#0a261f;--r:0}
+#hall .tx{right:5cqw;top:50%;translate:0 -50%;width:40cqw}
+#hall h3{font-size:7.4cqw}
+</style>
+<section class="con" id="hall">
+  <div class="mock"><div class="flip"><div class="face"><div class="bar"><i></i><i></i><i></i><span>fennimore hall</span></div>
+    <div class="page"><canvas aria-hidden="true"></canvas>
+      <div class="nv"><b>Fennimore Hall</b><span>Weddings</span><span>The rooms</span><span>Menus</span></div>
+      <div class="tx"><h3>Say yes under the lights</h3><p>One old hall, one wedding a day, and room for everyone you love.</p><span class="cta">Book a tour</span></div>
+    </div></div></div></div>
+  <div class="cap"><b>Fennimore Hall</b><em>Concept, not a real company</em></div>
+</section>
 
-        <div class="svc-card featured reveal">
-          <span class="sale-badge">most popular</span>
-          <span class="svc-tag">Starter</span>
-          <h3>Google Ads Setup</h3>
-          <div class="svc-price-row"><span class="price-was">$450</span><span class="price-now">$327</span></div>
-          <div class="svc-price-note">one-time · tracking included</div>
-          <ul class="svc-list">
-            <li>Account built &amp; ready to spend</li>
-            <li>Campaigns built for your goal</li>
-            <li>Keyword &amp; audience targeting</li>
-            <li>Tracking hooked up from day one</li>
-          </ul>
-          <a href="#book" class="btn">Choose this</a>
-        </div>
+<style>
+#nut{--g:#5b2a1a;--t:#ffe9d6;--p:#ffc9d9;--i:#4a1420;--f:Shrikhand,Georgia,serif;--b:#4a1420;--bi:#ffe9f0}
+#nut .page{transition:background .5s}
+#nut .tx{left:4cqw;top:50%;translate:0 -50%;width:42cqw}
+#nut h3{font-size:8cqw}
+.gl{display:flex;gap:12px;margin-top:2.4cqw}
+.gl button{width:44px;height:44px;border-radius:50%;border:4px solid #fff;background:var(--c);cursor:pointer;box-shadow:0 3px 8px #0003}
+.gl [aria-pressed=true]{outline:3px solid #4a1420;outline-offset:2px}
+</style>
+<section class="con" id="nut">
+  <div class="mock"><div class="flip"><div class="face"><div class="bar"><i></i><i></i><i></i><span>butterdome bakery</span></div>
+    <div class="page"><canvas aria-hidden="true"></canvas>
+      <div class="nv"><b>Butterdome</b><span>Today's box</span><span>Big orders</span><span>Find us</span></div>
+      <div class="tx"><h3>Gone by ten, usually</h3><p>Donuts fried at five every morning. Pick a glaze.</p>
+        <div class="gl"><button type="button" aria-label="Strawberry glaze" aria-pressed="true" style="--c:#ff5c93" data-p="#ffc9d9"></button><button type="button" aria-label="Pistachio glaze" aria-pressed="false" style="--c:#8cc665" data-p="#dcefc4"></button><button type="button" aria-label="Chocolate glaze" aria-pressed="false" style="--c:#5a2a18" data-p="#f3d3b4"></button></div></div>
+    </div></div></div></div>
+  <div class="cap"><b>Butterdome Bakery</b><em>Concept, not a real company</em></div>
+</section>
 
-        <div class="svc-card reveal">
-          <span class="sale-badge">save $53</span>
-          <span class="svc-tag">Check-up</span>
-          <h3>Ads Account Health Check</h3>
-          <div class="svc-price-row"><span class="price-was">$200</span><span class="price-now">$147</span></div>
-          <div class="svc-price-note">one-time · already have an account</div>
-          <ul class="svc-list">
-            <li>Full walkthrough of what's there</li>
-            <li>Wasted spend flagged</li>
-            <li>Written fix-it list</li>
-            <li>What to fix first, in order</li>
-          </ul>
-          <a href="#book" class="btn-ghost btn">Choose this</a>
-        </div>
-
-        <div class="svc-card reveal">
-          <span class="sale-badge">save $53</span>
-          <span class="svc-tag">Add-on</span>
-          <h3>Just Need Tracking</h3>
-          <div class="svc-price-row"><span class="price-was">$250</span><span class="price-now">$197</span></div>
-          <div class="svc-price-note">one-time · for accounts already running</div>
-          <ul class="svc-list">
-            <li>For when your account's already live</li>
-            <li>Tag Manager set up &amp; tested</li>
-            <li>Conversions hooked up right</li>
-            <li>You'll finally know what's working</li>
-          </ul>
-          <a href="#book" class="btn-ghost btn">Choose this</a>
-        </div>
-
-        <div class="svc-card reveal">
-          <span class="sale-badge">save $253</span>
-          <span class="svc-tag">Everything</span>
-          <h3>The Whole Package</h3>
-          <div class="svc-price-row"><span class="price-was">$850</span><span class="price-now">$597</span></div>
-          <div class="svc-price-note">one-time · biggest savings</div>
-          <ul class="svc-list">
-            <li>Google Ads, fully built</li>
-            <li>Tracking set up &amp; tested</li>
-            <li>Health check on anything existing</li>
-            <li>30-min call to walk you through it</li>
-          </ul>
-          <a href="#book" class="btn-ghost btn">Choose this</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process" style="background:linear-gradient(180deg, rgba(255,95,162,0.1), rgba(155,114,242,0.12)); border-top:2px solid var(--line); border-bottom:2px solid var(--line);">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">How it works</span>
-        <h2>Four easy steps 🌸</h2>
-      </div>
-      <div class="process">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Say hi</h3>
-          <p>Fill out the form below and tell me a little about the business.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Get a price</h3>
-          <p>I'll get back to you within a business day with a flat price and a start date.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>I build it</h3>
-          <p>Account, campaigns, tracking — built, tested, checked before it ever spends a dollar.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <h3>It's yours</h3>
-          <p>Quick handoff and you're live. The account's yours, full stop.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap" style="max-width:760px;">
-      <div class="section-head reveal">
-        <span class="eyebrow">Questions?</span>
-        <h2>Good to know</h2>
-      </div>
-
-      <details class="faq-item" open>
-        <summary>Is this a one-time thing or a monthly retainer?</summary>
-        <p>One-time. You get a fully built, working account and it's yours — no ongoing fees. If you want help managing it later, that's a separate conversation, but it's never required.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Why is tracking always included instead of extra?</summary>
-        <p>Because an account with no tracking is basically flying blind — you're spending money and guessing what's working. So it's just part of the build now, not an upsell.</p>
-      </details>
-      <details class="faq-item">
-        <summary>I already have a Google Ads account — can you still help?</summary>
-        <p>Yep. Grab the Health Check — I'll go through what's already there, flag what's wasting money, and hand you a clear list of what to fix. If it's just tracking that's missing, that's its own quick add-on too.</p>
-      </details>
-      <details class="faq-item">
-        <summary>What do you need from me to get started?</summary>
-        <p>Access to your Google Ads account (or an invite so I can create one), and a straight answer to "what actually counts as a win for you" — a call, a form fill, a sale.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section id="book">
-    <div class="wrap">
-      <div class="cta-section">
-        <div>
-          <span class="eyebrow">Let's fix this today 🎀</span>
-          <h2>Get a quote — before another lead slips through</h2>
-          <p>Fill it out and you'll hear back with a real price and a real start date — no sales call, no pressure, just help.</p>
-        </div>
-        <form id="leadForm" action="https://formspree.io/f/mrpzzwbq" method="POST">
-          <input type="text" name="name" placeholder="Your name" required>
-          <input type="email" name="email" placeholder="Your email" required>
-          <input type="text" name="website" placeholder="Website URL" required>
-          <select name="need" id="needSelect" required>
-            <option value="" disabled selected>What do you need?</option>
-            <option data-price="FREE">Free Mini Audit — FREE</option>
-            <option data-price="$327">Google Ads Setup — $327</option>
-            <option data-price="$147">Ads Account Health Check — $147</option>
-            <option data-price="$197">Just Need Tracking — $197</option>
-            <option data-price="$597">The Whole Package — $597</option>
-            <option data-price="">Not sure yet — help me pick</option>
-          </select>
-          <div id="priceReveal" class="price-reveal"></div>
-          <textarea name="comments" placeholder="Anything I should know? (current spend, urgency, what's not working...)" rows="3"></textarea>
-          <button type="submit" class="btn pulse">Get my quote 💌</button>
-          <div class="form-note" id="formNote">No spam, ever. Just a real reply from a real person.</div>
-        </form>
-      </div>
-    </div>
-  </section>
+<style>
+#sea{--g:#0d4a57;--t:#e2f7f3;--p:#ffb48a;--i:#0b2f3d;--f:"Alfa Slab One",Georgia,serif;--b:#e8432e;--bi:#fff;--r:8px}
+#sea .page{background:linear-gradient(#ff9d7a,#ffd9a0 62%)}
+#sea .tx{left:4cqw;top:11cqw;width:50cqw}
+#sea h3{font-size:6.4cqw}
+</style>
+<section class="con" id="sea">
+  <div class="mock"><div class="flip"><div class="face"><div class="bar"><i></i><i></i><i></i><span>captain pell's perch trips</span></div>
+    <div class="page"><canvas aria-hidden="true"></canvas>
+      <div class="nv"><b>Captain Pell's</b><span>Trips</span><span>What's biting</span><span>The boat</span></div>
+      <div class="tx"><h3>Be on the water by sunrise</h3><p>Half and full day fishing trips. Rods, bait and coffee included.</p><span class="cta">Pick a day</span></div>
+    </div></div></div></div>
+  <div class="cap"><b>Captain Pell's Perch Trips</b><em>Concept, not a real company</em></div>
+</section>
+<style>
+@media(max-width:700px){
+  main#cons .con .tx{left:20px;right:20px;top:auto;bottom:22px;width:auto;translate:none}
+  main#cons #sea .tx{top:62px;bottom:auto}
+  #dog .page:not(.y2k) h3{font-size:10.4cqw}#ring .page h3{font-size:12.5cqw}#hall .page h3{font-size:14cqw}#nut .page h3{font-size:13cqw}#sea .page h3{font-size:10.6cqw}
+  .page .tx p{max-width:none}.gl{margin-top:12px}
+}
+</style>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>© 2026 Ready, Set, Ads! Google Ads setup made simple 🎀</div>
-    <div>maxilefcourt12@gmail.com</div>
+<style>
+.end{position:relative;z-index:2;background:var(--blush);color:var(--deep)}
+.end>div{max-width:1360px;margin:auto;padding:clamp(80px,13vh,150px) clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(48px,7vw,120px)}
+.end h2{color:var(--wine);font-size:clamp(30px,4.2vw,58px)}
+.end ol{padding:0;list-style:none;margin-top:36px;display:grid;gap:24px;counter-reset:n}
+.end li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;font-size:18px;counter-increment:n;max-width:46ch}
+.end li::before{content:counter(n);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--wine);color:var(--blush);font:600 19px Unbounded,system-ui,sans-serif}
+.end li b{display:block;font-size:20px;color:var(--wine)}
+form{position:relative;display:grid;gap:20px;align-content:start}
+label{display:grid;gap:7px;font-weight:700}
+input,select{width:100%;height:56px;padding:0 18px;border:2px solid var(--wine);border-radius:12px;background:#fff;color:var(--deep);font:500 17px Figtree,system-ui,sans-serif}
+form .go{justify-content:center;background:var(--wine);color:var(--blush)}form .go:hover{background:#6b1234}
+#msg{min-height:1.6em}
+footer{position:relative;z-index:2;background:var(--wine);padding:30px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:820px){.end>div{grid-template-columns:1fr}}
+</style>
+<section class="end" id="start"><div>
+  <div>
+    <h2>See yours before you decide</h2>
+    <ol>
+      <li><div><b>Send me your website</b>Or just your business name if you don't have one.</div></li>
+      <li><div><b>I design a new homepage</b>It's free, and it's made for your business, not from a template.</div></li>
+      <li><div><b>Love it? I build it</b>One flat price, agreed before I start. If you don't love it, we stop there.</div></li>
+    </ol>
   </div>
-</footer>
+  <form id="f" action="https://formspree.io/f/mrpzzwbq" method="POST">
+    <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
+    <label for="email">Your email<input id="email" name="email" type="email" autocomplete="email" required></label>
+    <label for="website">Your website or business name<input id="website" name="website" required></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></div>
+    <label for="need">What do you need?<select id="need" name="need"><option>A new website</option><option>Google Ads setup</option><option>Not sure yet</option></select></label>
+    <button class="go">Get my free design</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+<footer><span>Maxime, website design and <a href="google-ads/">Google Ads</a></span><a href="mailto:maxilefcourt12@gmail.com">maxilefcourt12@gmail.com</a></footer>
 
-<script>
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => observer.observe(el));
 
-  const needSelect = document.getElementById('needSelect');
-  const priceReveal = document.getElementById('priceReveal');
-  needSelect.addEventListener('change', function(){
-    const selected = this.options[this.selectedIndex];
-    const price = selected.getAttribute('data-price');
-    if (price === 'FREE') {
-      priceReveal.textContent = "That one's free — no card, no catch 🎀";
-      priceReveal.classList.add('show');
-    } else if (price) {
-      priceReveal.textContent = "That one's " + price + " flat — locked in once you submit 🎀";
-      priceReveal.classList.add('show');
-    } else {
-      priceReveal.textContent = "No worries — I'll help you figure out what fits.";
-      priceReveal.classList.add('show');
-    }
-  });
 
-  document.getElementById('leadForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const form = e.target;
-    const note = document.getElementById('formNote');
-    const btn = form.querySelector('button[type="submit"]');
 
-    if (window.dataLayer) {
-      window.dataLayer.push({
-        event: 'quote_form_submit',
-        form_id: 'leadForm'
-      });
-    }
 
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
 
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    })
-    .then(response => {
-      if (response.ok) {
-        note.textContent = "Got it! I'll reply from a real person, usually within a day. 💌";
-        note.style.color = 'var(--pink-deep)';
-        note.style.fontWeight = '700';
-        form.reset();
-        btn.textContent = 'Get my quote 💌';
-        btn.disabled = false;
-      } else {
-        note.textContent = "Hmm, that didn't go through — email me directly instead.";
-        btn.textContent = 'Get my quote 💌';
-        btn.disabled = false;
-      }
-    })
-    .catch(() => {
-      note.textContent = "Hmm, that didn't go through — email me directly instead.";
-      btn.textContent = 'Get my quote 💌';
-      btn.disabled = false;
-    });
-  });
-</script>
-
-</body>
-</html>
+<script src="assets/page.js"></script>
+<script type="module" src="assets/scene.js"></script>
 </body>
 </html>
