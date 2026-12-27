@@ -4,7 +4,7 @@
   $('#f').addEventListener('submit',async e=>{
     e.preventDefault();const f=e.target,m=$('#msg'),b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
     try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;(window.dataLayer=window.dataLayer||[]).push({event:f.need.value==='Google Ads setup'?'quote_form_submit':'design_form_submit',form_id:'designForm'});f.reset();m.textContent="Got it. I'll email you with your design."}
-    catch{m.textContent="That didn't send. Email me at maxilefcourt12@gmail.com instead."}
+    catch{m.textContent="That didn't send. Give it a minute and try again."}
     b.disabled=false});
   // tilt each mockup as it scrolls in, and lean it toward the pointer
   const cons=[...document.querySelectorAll('.con')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
